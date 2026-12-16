@@ -76,7 +76,7 @@ Make a `dev-X.Y.Z` branch from `main`, then run the Release workflow from it in 
 
 ## Development
 
-You need Node 22 or newer and a Termix server (26.10 or newer) you are an admin on.
+You need Node 22 or newer and a Termix server (26.11.2 or newer) you are an admin on.
 
 ```bash
 npm install

@@ -18,6 +18,7 @@ export async function activate(ctx: PluginContext) {
   // Once a minute, sync every user whose auto sync is due. ctx.schedule never
   // overlaps runs, and users are synced one after another.
   ctx.schedule.every(SCHEDULER_TICK_MS, () => runDueSyncs(ctx, store, syncer), {
+    id: "auto-sync",
     jitterMs: 10_000,
   });
 }
