@@ -57,6 +57,7 @@ async function start(permissions = ["netbox-sync.use"]) {
     pluginId: manifest.id,
     manifest,
     capabilities: manifest.capabilities,
+    sandbox: true,
     db: db.database,
     router: () => (router = express.Router()),
     permissions,

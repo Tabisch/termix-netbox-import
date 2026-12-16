@@ -82,5 +82,11 @@ aren't obvious from the code, and anything that has bitten you before.
   "FOREIGN KEY constraint failed". The config's `credentialId` can go stale, so `PUT /config` checks it
   against `listSshKeys` and the sync checks a new host's credential against core's list before creating it:
   gone, it creates with an empty password login (`passwordWithoutCredential`) or skips with an error.
+- Plugin API 2 (2.0.0, Termix 26.11.2+): the backend runs in its own process, so the scheduler's `every`
+  carries `id: "auto-sync"`, which must stay listed in the manifest's `sandbox.schedules`. Core's
+  `/credentials` is still reached with `ctx.fetch` (core makes the request, so no `network:sockets`). The
+  tab runs in a sandboxed frame: the rail and tab icon must be a `lucide-react` component (the shell draws
+  it by name), and `tests/frontend/frame.test.tsx` runs `checkFrameApp`/`checkFrameViews`. Backend tests
+  use `createMockCtx({ sandbox: true })`.
 - Install from GitHub: Tabisch/termix-registry lists this plugin with Tabisch's other plugins and signs the
   releases itself. This repo has no registry of its own any more; its old `registry` branch no longer updates.

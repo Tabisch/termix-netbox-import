@@ -1,7 +1,7 @@
 {
   "id": "netbox-sync",
   "name": "NetBox Sync",
-  "version": "1.6.2",
+  "version": "2.0.0",
   "description": "Keep Termix hosts in sync with the devices, virtual machines and IP addresses in NetBox, filtered by tags.",
   "author": {
     "name": "tabisch",
@@ -30,8 +30,8 @@
     }
   ],
   "engine": {
-    "termix": ">=26.10.0",
-    "api": "^1.3"
+    "termix": ">=26.11.2",
+    "api": "^2.0.0"
   },
   "capabilities": [
     "db:own",
@@ -44,6 +44,14 @@
     "ui:surface",
     "users:impersonate"
   ],
+  "sandbox": {
+    "schedules": [
+      {
+        "id": "auto-sync",
+        "every": 60000
+      }
+    ]
+  },
   "contributes": {
     "tabs": [
       {
