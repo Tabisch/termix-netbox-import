@@ -53,5 +53,10 @@
   },
   "dependencies": {
     "lucide-react": "^1.93.0"
+  },
+  "overrides": {
+    "@deadendjs/swagger-jsdoc": {
+      "glob": "^14.0.6"
+    }
   }
 }
